@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Erwin Miguel — Data & Software Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B0E2D;
+    --blue: #1A22A8;
+    --accent: #4DFFC3;
+    --light: #F0F2FF;
+    --white: #FFFFFF;
+    --gray: #8890B5;
+    --card-bg: #111535;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 60px;
+    background: rgba(11,14,45,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(77,255,195,0.08);
+  }
+  .nav-brand {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.2rem;
+    color: var(--white); text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .nav-brand span { color: var(--accent); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: var(--gray); text-decoration: none;
+    font-size: 0.9rem; letter-spacing: 0.05em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 60px 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(26,34,168,0.4) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -150px; left: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(77,255,195,0.06) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-content { max-width: 750px; position: relative; z-index: 1; }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(77,255,195,0.1);
+    border: 1px solid rgba(77,255,195,0.3);
+    color: var(--accent); font-size: 0.8rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 6px 16px; border-radius: 100px; margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 800; line-height: 1.05;
+    letter-spacing: -0.03em; margin-bottom: 24px;
+  }
+  .hero h1 em { color: var(--accent); font-style: normal; }
+  .hero p {
+    font-size: 1.1rem; color: var(--gray);
+    line-height: 1.7; max-width: 560px; margin-bottom: 40px;
+  }
+  .btn-primary-custom {
+    display: inline-block;
+    background: var(--accent); color: var(--navy);
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    padding: 16px 36px; border-radius: 8px;
+    text-decoration: none; letter-spacing: 0.02em;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary-custom:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(77,255,195,0.3);
+  }
+  .btn-outline-custom {
+    display: inline-block;
+    border: 1.5px solid rgba(255,255,255,0.2); color: var(--white);
+    font-family: 'Syne', sans-serif; font-weight: 600;
+    padding: 15px 36px; border-radius: 8px;
+    text-decoration: none; margin-left: 16px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline-custom:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── SECTION GENERIC ── */
+  section { padding: 100px 60px; }
+  .section-label {
+    font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800; letter-spacing: -0.02em;
+    margin-bottom: 60px;
+  }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .about-text p {
+    color: var(--gray); line-height: 1.8; font-size: 1.05rem;
+    margin-bottom: 20px;
+  }
+  .about-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+  }
+  .stat-box {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px; padding: 28px;
+    transition: border-color 0.2s;
+  }
+  .stat-box:hover { border-color: rgba(77,255,195,0.3); }
+  .stat-box .num {
+    font-family: 'Syne', sans-serif; font-size: 2.2rem;
+    font-weight: 800; color: var(--accent);
+  }
+  .stat-box p { color: var(--gray); font-size: 0.9rem; margin-top: 4px; }
+
+  /* ── SKILLS ── */
+  #skills { background: rgba(255,255,255,0.02); }
+  .skills-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+  .skill-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px; padding: 32px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .skill-card:hover { border-color: rgba(77,255,195,0.4); transform: translateY(-4px); }
+  .skill-icon { font-size: 2rem; margin-bottom: 16px; }
+  .skill-card h3 {
+    font-family: 'Syne', sans-serif; font-size: 1rem;
+    font-weight: 700; margin-bottom: 12px; color: var(--white);
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    background: rgba(77,255,195,0.08);
+    border: 1px solid rgba(77,255,195,0.15);
+    color: var(--accent); font-size: 0.75rem;
+    padding: 4px 10px; border-radius: 100px;
+  }
+
+  /* ── PROJECTS ── */
+  .projects-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+  .project-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 20px; overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+    display: flex; flex-direction: column;
+  }
+  .project-card:hover { transform: translateY(-6px); border-color: rgba(77,255,195,0.3); }
+  .project-img-wrap { position: relative; height: 200px; overflow: hidden; }
+  .project-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+  .project-card:hover .project-img-wrap img { transform: scale(1.05); }
+  .project-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 40%, rgba(11,14,45,0.9) 100%);
+  }
+  .project-tech {
+    position: absolute; bottom: 12px; left: 12px;
+    display: flex; gap: 6px; flex-wrap: wrap;
+  }
+  .tech-badge {
+    background: rgba(77,255,195,0.15);
+    border: 1px solid rgba(77,255,195,0.3);
+    color: var(--accent); font-size: 0.68rem;
+    padding: 3px 8px; border-radius: 100px;
+    backdrop-filter: blur(4px);
+  }
+  .project-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+  .project-body h3 {
+    font-family: 'Syne', sans-serif; font-size: 1rem;
+    font-weight: 700; margin-bottom: 10px;
+  }
+  .project-body p { color: var(--gray); font-size: 0.88rem; line-height: 1.6; flex: 1; }
+  .project-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: var(--accent); font-size: 0.85rem; font-weight: 500;
+    text-decoration: none; margin-top: 16px;
+    transition: gap 0.2s;
+  }
+  .project-link:hover { gap: 10px; }
+
+
+
+  /* ── CONTACT ── */
+  #contact { background: rgba(255,255,255,0.02); }
+  .contact-inner {
+    max-width: 700px; margin: 0 auto; text-align: center;
+  }
+  .contact-inner p { color: var(--gray); font-size: 1.05rem; line-height: 1.7; margin-bottom: 40px; }
+  .contact-links { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .contact-link {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: var(--white); text-decoration: none;
+    padding: 14px 28px; border-radius: 12px;
+    font-size: 0.95rem; font-weight: 500;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .contact-link:hover { border-color: var(--accent); transform: translateY(-2px); color: var(--accent); }
+  .contact-link svg { flex-shrink: 0; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 30px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    color: var(--gray); font-size: 0.85rem;
+  }
+  footer span { color: var(--accent); }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    section { padding: 80px 24px; }
+    .hero { padding: 100px 24px 60px; }
+    .about-grid, .skills-grid, .projects-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 8px; text-align: center; }
+    .nav-links { display: none; }
+  }
+
+  /* Animated grid background */
+  .grid-bg {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image: 
+      linear-gradient(rgba(77,255,195,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(77,255,195,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<!-- NAVBAR -->
+<nav>
+  <a class="nav-brand" href="#"><span>Devenons des acteurs majeurs de l'évolution technologique</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#skills">Compétences</a></li>
+    <li><a href="#projects">Projets</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">✦ Disponible pour une alternance</div>
+    <h1>Erwin Miguel<br>Data & <em>Software</em><br>Engineer</h1>
+    <p>Étudiant ingénieur à l'ESEO, passionné par la transformation de données brutes en insights décisionnels et le développement d'applications robustes.</p>
+    <a href="#projects" class="btn-primary-custom">Voir mes projets</a>
+    <a href="#contact" class="btn-outline-custom">Me contacter</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="reveal">
+    <div class="section-label">01 — À propos</div>
+    <h2 class="section-title">Qui suis-je ?</h2>
+  </div>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>Actuellement en 1ère année du cycle ingénieur généraliste à l'<strong style="color:var(--white)">ESEO</strong> (Vélizy-Villacoublay), je suis motivé par la transformation de données en insights exploitables et la création d'applications logicielles à fort impact.</p>
+      <p>Mon objectif : devenir <strong style="color:var(--accent)">Data Analyst / Business Analyst</strong> et contribuer à des projets innovants mêlant programmation, data et intelligence décisionnelle.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-box">
+        <div class="num">9+</div>
+        <p>Projets réalisés</p>
+      </div>
+      <div class="stat-box">
+        <div class="num">8+</div>
+        <p>Langages maîtrisés</p>
+      </div>
+      <div class="stat-box">
+        <div class="num">3</div>
+        <p>Années d'études ingénieur</p>
+      </div>
+      <div class="stat-box">
+        <div class="num">∞</div>
+        <p>Curiosité & passion</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="reveal">
+    <div class="section-label">02 — Compétences</div>
+    <h2 class="section-title">Environnements & Outils</h2>
+  </div>
+  <div class="skills-grid reveal">
+    <div class="skill-card">
+      <div class="skill-icon">⚡</div>
+      <h3>Langages & Frameworks</h3>
+      <div class="skill-tags">
+        <span class="tag">Java</span><span class="tag">Python</span><span class="tag">C/C++</span>
+        <span class="tag">PHP</span><span class="tag">JavaScript</span><span class="tag">HTML/CSS</span>
+        <span class="tag">Spring Boot</span><span class="tag">Bootstrap</span><span class="tag">VBA</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📊</div>
+      <h3>Data & Business Intelligence</h3>
+      <div class="skill-tags">
+        <span class="tag">SQL</span><span class="tag">MySQL</span><span class="tag">PostgreSQL</span>
+        <span class="tag">MongoDB</span><span class="tag">pandas</span><span class="tag">NumPy</span>
+        <span class="tag">scikit-learn</span><span class="tag">Power BI</span><span class="tag">Tableau</span><span class="tag">SAS</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🛠</div>
+      <h3>Outils & Environnements</h3>
+      <div class="skill-tags">
+        <span class="tag">Git/GitHub</span><span class="tag">Docker</span><span class="tag">VS Code</span>
+        <span class="tag">IntelliJ</span><span class="tag">Eclipse</span><span class="tag">Anaconda</span>
+        <span class="tag">Postman</span><span class="tag">MATLAB</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="reveal">
+    <div class="section-label">03 — Projets</div>
+    <h2 class="section-title">Ce que j'ai construit</h2>
+  </div>
+  <div class="projects-grid reveal" id="projectsGrid">
+
+    <!-- Fleet Management -->
+    <div class="project-card">
+      <div class="project-img-wrap">
+        <img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=800&q=80" alt="Fleet Management - flotte de voitures">
+        <div class="project-overlay"></div>
+        <div class="project-tech">
+          <span class="tech-badge">Java</span><span class="tech-badge">OOP</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <h3>Fleet Management System</h3>
+        <p>Application Java pour gérer une flotte automobile (location/logistique) avec architecture orientée objet et automatisation des opérations clés.</p>
+        <a href="https://github.com/Erwin-Miguel/Fleet-Management-System-Java" target="_blank" class="project-link">Voir sur GitHub →</a>
+      </div>
+    </div>
+
+    <!-- Bibliothèque -->
+    <div class="project-card">
+      <div class="project-img-wrap">
+        <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=800&q=80" alt="Bibliothèque - livres sur des étagères">
+        <div class="project-overlay"></div>
+        <div class="project-tech">
+          <span class="tech-badge">PHP</span><span class="tech-badge">MySQL</span><span class="tech-badge">Bootstrap</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <h3>Gestion d'une bibliothèque</h3>
+        <p>Application web HTML/CSS/Bootstrap/PHP/MySQL pour gérer les livres, membres et emprunts d'une bibliothèque.</p>
+        <a href="https://github.com/Erwin-Miguel/GESTION-D-UNE-BIBLIOTHEQUE-HTML-CSS-BOOSTRAP-PHP-MYSQL-" target="_blank" class="project-link">Voir sur GitHub →</a>
+      </div>
+    </div>
+
+    <!-- Boulangerie -->
+    <div class="project-card">
+      <div class="project-img-wrap">
+        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800&q=80" alt="Boulangerie - pains artisanaux">
+        <div class="project-overlay"></div>
+        <div class="project-tech">
+          <span class="tech-badge">PHP</span><span class="tech-badge">MySQL</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <h3>Gestion d'une boulangerie</h3>
+        <p>Application web pour gérer produits, commandes et stocks d'une boulangerie avec PHP/MySQL et Bootstrap.</p>
+        <a href="https://github.com/Erwin-Miguel/GESTION-D-UNE-BOULANGERIE-HTML-CSS-BOOSTRAP-PHP-MYSQL-" target="_blank" class="project-link">Voir sur GitHub →</a>
+      </div>
+    </div>
+
+    <!-- Hôtel 5 étoiles -->
+    <div class="project-card">
+      <div class="project-img-wrap">
+        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80" alt="Hôtel 5 étoiles - lobby luxueux">
+        <div class="project-overlay"></div>
+        <div class="project-tech">
+          <span class="tech-badge">PHP</span><span class="tech-badge">MySQL</span><span class="tech-badge">Bootstrap</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <h3>Gestion d'un hôtel 5 étoiles</h3>
+        <p>Application complète pour gérer clients, réservations, services et back-office d'un hôtel 5 étoiles.</p>
+        <a href="https://github.com/Erwin-Miguel/GESTION-D-UN-HOTEL-5-ETOILES" target="_blank" class="project-link">Voir sur GitHub →</a>
+      </div>
+    </div>
+
+    <!-- Robot Nettoyeur -->
+    <div class="project-card">
+      <div class="project-img-wrap">
+        <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800&q=80" alt="Robot - intelligence artificielle">
+        <div class="project-overlay"></div>
+        <div class="project-tech">
+          <span class="tech-badge">Java</span><span class="tech-badge">OOP</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <h3>Robot Nettoyeur</h3>
+        <p>Projet robotique automatisé pour le nettoyage, développé en Java avec logique orientée objet et simulation d'environnement.</p>
+        <a href="https://github.com/Erwin-Miguel/ROBOT-NETTOYEUR" target="_blank" class="project-link">Voir sur GitHub →</a>
+      </div>
+    </div>
+
+    <!-- Croque Carotte -->
+    <div class="project-card">
+      <div class="project-img-wrap">
+        <img src="https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?w=800&q=80" alt="Jeu de société - pions sur plateau">
+        <div class="project-overlay"></div>
+        <div class="project-tech">
+          <span class="tech-badge">C</span><span class="tech-badge">Console</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <h3>JEU Croque Carotte</h3>
+        <p>Jeu de société simulé en C, interface console. Chaque joueur contrôle 4 lapins et doit atteindre le sommet de la colline.</p>
+        <a href="https://github.com/Erwin-Miguel/JEU-CROQUE-CAROTTE-" target="_blank" class="project-link">Voir sur GitHub →</a>
+      </div>
+    </div>
+
+    <!-- Tontine -->
+    <div class="project-card">
+      <div class="project-img-wrap">
+        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&q=80" alt="Tontine - gestion financière">
+        <div class="project-overlay"></div>
+        <div class="project-tech">
+          <span class="tech-badge">C</span><span class="tech-badge">Console</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <h3>Gestion Tontine</h3>
+        <p>Application console pour gérer une tontine, avec suivi des membres, cotisations et historique des contributions.</p>
+        <a href="https://github.com/Erwin-Miguel/gestion-tontine-en-console" target="_blank" class="project-link">Voir sur GitHub →</a>
+      </div>
+    </div>
+
+    <!-- E-commerce -->
+    <div class="project-card">
+      <div class="project-img-wrap">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80" alt="Data analytics - tableau de bord e-commerce">
+        <div class="project-overlay"></div>
+        <div class="project-tech">
+          <span class="tech-badge">Python</span><span class="tech-badge">scikit-learn</span><span class="tech-badge">Power BI</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <h3>Système de recommandation e-commerce</h3>
+        <p>Moteur de recommandation client en Python (pandas, scikit-learn) et segmentation RFM avec tableau de bord Power BI.</p>
+        <a href="#" class="project-link">Projet académique →</a>
+      </div>
+    </div>
+
+    <!-- Hôtel intelligent -->
+    <div class="project-card">
+      <div class="project-img-wrap">
+        <img src="https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?w=800&q=80" alt="Hôtel intelligent - IA et prédiction">
+        <div class="project-overlay"></div>
+        <div class="project-tech">
+          <span class="tech-badge">Java</span><span class="tech-badge">Spring Boot</span><span class="tech-badge">ML</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <h3>Application intelligente de gestion d'hôtel</h3>
+        <p>Application Java/Spring Boot avec analyse prédictive des réservations et visualisation des KPIs métier.</p>
+        <a href="#" class="project-link">Projet académique →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner reveal">
+    <div class="section-label">04 — Contact</div>
+    <h2 class="section-title">Travaillons ensemble</h2>
+    <p>Vous avez un projet, une opportunité de stage ou d'alternance ? N'hésitez pas à me contacter, je serai ravi d'échanger avec vous.</p>
+    <div class="contact-links">
+      <a href="mailto:erwintchalong99@gmail.com" class="contact-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        erwintchalong99@gmail.com
+      </a>
+      <a href="https://www.linkedin.com/in/erwin-tchalong-43957132b" target="_blank" class="contact-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://github.com/Erwin-Miguel" target="_blank" class="contact-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>© 2026 <span>Erwin Miguel</span>. Tous droits réservés.</div>
+  <div>Conçu avec passion 🚀</div>
+</footer>
+
+<script>
+window.addEventListener('load', () => {
+  const revealEls = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => obs.observe(el));
+});
+</script>
+</body>
+</html>
